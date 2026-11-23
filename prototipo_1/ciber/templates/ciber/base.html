@@ -8,17 +8,27 @@
     <link rel="stylesheet" type="text/css" href="{% static 'ciber/style.css' %}">
 </head>
 <body>
+    {% if user.is_authenticated %}
     <header>
         <h1>Admi</h1>
         <nav>
             <img src="{% static 'ciber/img/Logo-Admi.png' %}" alt="Admi website logo">
             <ul>
                 <li><a href="{% url 'ciber:home' %}">inicio</a></li>
-                <li><a href="{% url 'ciber:about' %}">About</a></li>
+                <li><a href="{% url 'ciber:contacto' %}">contacto</a></li>
+                {% crf_token %}
+                <form action="{% url 'logout' %}" method="post">
+                    {% if user.is_authenticated %}
+                    <button type="submit" class="boton salir">Cerrar Sesión</button>
+                    {% else %}
+                    <button type="submit" class="login">Iniciar Sesión</button>
+                    <button type="submit" class="register">Registrarse</button>
+                    {% endif %}
+                </form>
             </ul>
         </nav>
     </header>
-
+    {% endif %}
     <main>
         {% block content %}
         {% endblock %}

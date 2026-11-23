@@ -1,0 +1,24 @@
+{% extends "ciber/base.html" %}
+
+{% block title %}inicio de sesion{% endblock %}
+
+{% block content %}
+<div>
+    <h1>Conoce las debilidades de tu sitio antes que un atacante.</h1>
+    <p>Revisamos certificados, cabeceras y cookies, y ordenamos cada hallazgo por severidad con su recomendación.</p>
+</div>
+<h2>Por favor iniciar sesion antes de continuar</h2>
+{% if form.errors %}
+        <p class="aviso" role="alert">el usuario no existe, o la contraseña es incorrecta</p>
+{% endif %}
+<form method="post">
+    {% csrf_token %}
+    <label for="username">Usuario:</label>
+    <input type="text" name="username" id="username" required>
+    <label for="password">Contraseña:</label>
+    <input type="password" name="password" id="password" required>
+    
+    <button type="submit">Login</button>
+    <a href="{% url 'ciber:register' %}">Registrarse</a>
+</form>
+{% endblock %}
